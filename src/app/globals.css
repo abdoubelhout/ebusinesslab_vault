@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #0f1f3d;
+  --color-muted: #64708a;
+  --color-line: #e8ebf1;
+  --color-soft: #f8f9fb;
+  --color-brand: #f26b1d;
+  --color-brand-dark: #c9520c;
+  --color-brand-soft: #fff2e9;
+  --shadow-card: 0 1px 2px rgb(15 31 61 / 0.04), 0 1px 3px rgb(15 31 61 / 0.03);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+}
+:root { color-scheme: light; }
+body { background: #fff; color: var(--color-navy); -webkit-font-smoothing: antialiased; }
+button:not(:disabled) { cursor: pointer; }
+.input { width: 100%; border: 1px solid var(--color-line); border-radius: 0.5rem; background: #fff; padding: 0.5rem 0.75rem; font-size: 0.875rem; outline: none; }
+.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px var(--color-brand-soft); }
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 0.875rem; box-shadow: var(--shadow-card); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.input:focus-visible { outline: none; }
+/* The access-screen logo must behave exactly like a static picture. */
+.static-logo { cursor: default; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; outline: none; }

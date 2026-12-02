@@ -1,0 +1,37 @@
+# Runs the whole project (app + PostgreSQL):  docker compose up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ebl_vault
+    # No published port: only the app can reach the database, and there is no clash with a local PostgreSQL.
+    volumes:
+      - ebl_vault_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d ebl_vault"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env # the three secret keys and the two starter passphrases
+    environment: # these override .env inside Docker
+      DATABASE_URL: postgres://postgres:postgres@db:5432/ebl_vault
+      DATABASE_SSL: ""
+      APP_URL: http://localhost:3000
+      TRUST_PROXY: "false"
+    ports:
+      - "127.0.0.1:3000:3000" # reachable from this computer only
+    volumes:
+      - ./backups:/app/backups
+
+volumes:
+  ebl_vault_data:
